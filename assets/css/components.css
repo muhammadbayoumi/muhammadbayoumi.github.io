@@ -721,8 +721,8 @@
   color: var(--foreground);
 }
 /* Bar: "border-default mt-32 flex justify-between border-t pt-8" (:252).
-   On narrow screens its two ends stack the way the design-system site's
-   footer row does: "flex flex-col items-center justify-between gap-4 md:flex-row"
+   Retains the design-system site's responsive footer alignment:
+   "flex flex-col items-center justify-between gap-4 md:flex-row"
    [SB-DS-FOOTER apps/design-system/components/site-footer.tsx:6].
    Text: <small> → text-xs [SB-CFG-TYPO:75-77], in the lighter foreground [SB-WWW-LIVE]. */
 .sb-www-footer-bar {
