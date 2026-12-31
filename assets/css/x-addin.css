@@ -8,17 +8,12 @@
 /* Inline help on /x/ [SB-UI-ACCORDION accordion.tsx:38-45 "cursor-pointer"]. */
 .site-step-copy summary { cursor: pointer; }
 
-/* Subtle 48px grid from [MBIX-INSTALL _layout.scss:5-40, _tokens.scss:53-55].
-   PageContainer [SB-UIP-PAGECONTAINER:9-16] aligns the copy with the site header.
+/* PageContainer [SB-UIP-PAGECONTAINER:9-16] aligns the copy with the site header.
    Keep the original g-5, 5/7 column split and reverse only the visual order. */
 .site-step {
-  --grid-line: color-mix(in srgb, var(--foreground) 3%, transparent);
   --step-tint: color-mix(in srgb, var(--primary) 9%, transparent);
   border-top: 1px solid var(--border);
   background-color: var(--background);
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
-                    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 .site-step-layout {
   display: grid;
@@ -109,22 +104,34 @@
   background: var(--card);
   box-shadow: var(--shadow-lg);
 }
+/* Keep the disclosure beside the Step 01 heading when it opens. The label
+   and heading gap occupy 3rem [MBIX-INSTALL _cards.scss:249-338]. */
+@media (min-width: 62rem) {
+  #download .site-step-layout { align-items: start; }
+  .site-release-card { margin-top: 3rem; }
+}
 .site-release-header {
-  display: flex;
-  align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
   padding: 1.5rem var(--card-padding-x);
-  border-bottom: 1px solid var(--border);
   background: linear-gradient(120deg, var(--step-tint), transparent);
 }
-.site-release-header > .sb-icon {
+.site-release-card[open] > .site-release-header { border-bottom: 1px solid var(--border); }
+.site-release-header:hover { text-decoration: none; }
+.site-release-package { display: flex; align-items: center; gap: 1rem; }
+.site-release-package > .sb-icon {
   color: var(--primary);
   font-size: 2.25rem;
   stroke-width: 1.5;
 }
-.site-release-header > div { flex: 1 auto; }
-.site-release-header h3 { font-size: var(--text-xl); }
+.site-release-title {
+  display: block;
+  font: var(--font-weight-semibold) var(--text-xl)/var(--text-base--line-height) var(--font-heading);
+}
+.site-release-package .site-kv-note { display: flex; align-items: center; gap: 0.4rem; font-weight: 400; }
+.site-release-package .site-kv-note .sb-icon { font-size: 1rem; }
+.site-release-header:hover .site-kv-note { color: var(--foreground); }
+.site-release-card[open] .site-kv-note .sb-icon { rotate: 180deg; }
 .site-releases { padding-block: 0; }
 .site-releases details > :last-child { padding-bottom: 1rem; }
 /* MDX list "ml-6 list-disc" with "mt-2" items [SB-DS-MDX mdx-components.tsx:97-106]. */
@@ -358,9 +365,6 @@
   --cell-width: calc(100% / var(--columns));
   position: relative;
   background-color: var(--background);
-  background-image: linear-gradient(var(--border) 1px, transparent 1px),
-                    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: var(--cell-width) var(--row-height);
 }
 .excel-cells::before {
   content: "";

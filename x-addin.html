@@ -160,19 +160,23 @@
             <li>Find the ZIP in your downloads folder. Its name includes the version number.</li>
           </ol>
         </div>
-        <!-- [MBIX-INSTALL install.html:44-59] [SB-UI-CARD card.tsx:10-60] -->
-        <article class="sb-card site-release-card" aria-labelledby="download-card-title">
-          <div class="site-release-header">
-            <svg class="sb-icon" aria-hidden="true"><use href="#i-file-archive"/></svg>
-            <div>
-              <h3 id="download-card-title" aria-live="polite">mbiXaddin <span data-version></span></h3>
-              <p class="site-kv-note">Latest stable release</p>
-            </div>
+        <!-- [MBIX-INSTALL install.html:44-59] [SB-UI-CARD card.tsx:10-60]
+             The package link stays available while release details are closed [EXT-HTML-DETAILS]. -->
+        <details class="sb-card site-release-card">
+          <summary class="sb-accordion-trigger site-release-header">
+            <span class="site-release-package">
+              <svg class="sb-icon" aria-hidden="true"><use href="#i-file-archive"/></svg>
+              <span>
+                <span class="site-release-title" aria-live="polite">mbiXaddin <span data-version></span></span>
+                <span class="site-kv-note">Latest stable release<svg class="sb-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+                <span class="sr-only">Release notes and history</span>
+              </span>
+            </span>
             <a class="sb-btn sb-btn--default sb-btn--small sb-focus-ring" href="https://github.com/muhammadbayoumi/mbiX-hub/releases" data-version-url="filename">
               <span class="sb-btn-icon" aria-hidden="true"><svg class="sb-icon"><use href="#i-download"/></svg></span>
               <span class="sb-btn-label">Find the ZIP on GitHub</span>
             </a>
-          </div>
+          </summary>
           <!-- Native disclosures [SB-UI-ACCORDION accordion.tsx:38-45,54-58] [EXT-HTML-DETAILS]. -->
           <div class="sb-card-content site-releases">
             <details class="sb-accordion-item" data-notes hidden>
@@ -187,7 +191,7 @@
           <div class="sb-card-footer site-kv-value">
             <a class="sb-text-link sb-focus-ring" href="https://github.com/muhammadbayoumi/mbiX-hub/releases">View all releases on GitHub</a>
           </div>
-        </article>
+        </details>
       </div>
     </section>
 
