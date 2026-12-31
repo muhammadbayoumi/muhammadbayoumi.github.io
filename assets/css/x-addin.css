@@ -1,0 +1,382 @@
+/* X-addin installation guide. The original mbiXsite layout and illustrations
+   [MBIX-INSTALL install.html:33-408] use the portfolio's active theme [SB-TOK
+   semantic.css:145-229,261,301-320] and type scale [SB-DS-GLOBALS:22-33]. */
+#top.sb-page-header { padding-bottom: calc(var(--spacing) * 12); }
+
+/* Subtle 48px grid from [MBIX-INSTALL _layout.scss:5-40, _tokens.scss:53-55].
+   PageContainer [SB-UIP-PAGECONTAINER:9-16] aligns the copy with the site header.
+   Keep the original g-5, 5/7 column split and reverse only the visual order. */
+.site-step {
+  --grid-line: color-mix(in srgb, var(--foreground) 3%, transparent);
+  --step-tint: color-mix(in srgb, var(--primary) 9%, transparent);
+  border-top: 1px solid var(--border);
+  background-color: var(--background);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.site-step-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+.site-step-copy { min-width: 0; text-wrap: pretty; }
+.site-step-layout > :last-child { justify-self: center; }
+@media (min-width: 62rem) {
+  .site-step--reverse .site-step-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .site-step--reverse .site-step-copy { grid-column: 2; grid-row: 1; }
+}
+@media (width < 62rem) {
+  .site-step-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: var(--page-small);
+    gap: 1.75rem;
+    padding-block: 2.5rem;
+  }
+}
+@media (max-width: 32rem) {
+  .site-step-layout { padding-inline: 1rem; }
+}
+
+/* [MBIX-INSTALL _cards.scss:249-338] Step labels, headings, list and keyboard
+   hints. The label uses the site's monospace eyebrow [SB-WWW-PAGEHEADER:19]. */
+.site-step-tag {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-primary-bright);
+  background: var(--step-tint);
+  color: var(--primary);
+  font: var(--font-weight-semibold) var(--text-xs)/1.5 var(--font-mono);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+.site-step-copy h2 {
+  margin-block: 1rem;
+  font-size: clamp(var(--text-3xl), 3vw, var(--text-4xl));
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+}
+.site-step-copy h2 + p { line-height: 1.6; color: var(--foreground-light); }
+.site-step-copy ol { margin-top: 1.5rem; color: var(--foreground-light); }
+.site-step-copy li {
+  position: relative;
+  padding: 0.85rem 0 0.85rem 2.75rem;
+}
+.site-step-copy li + li { border-top: 1px solid var(--border); }
+.site-step-copy li::before {
+  content: counter(list-item);
+  position: absolute;
+  left: 0;
+  top: 0.68rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  text-align: center;
+  font: var(--font-weight-semibold) var(--text-sm)/28px var(--font-mono);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.site-step-copy strong { font-weight: var(--font-weight-semibold); color: var(--foreground); }
+.site-step-copy code,
+.site-step-copy kbd {
+  white-space: nowrap;
+  font: var(--font-weight-medium) var(--text-sm)/1.5 var(--font-mono);
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--step-tint);
+  color: var(--primary);
+}
+.site-step-copy kbd {
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Release card [MBIX-INSTALL _cards.scss:94-132,183-218] with the site's
+   card surface [SB-UI-CARD:10-60] and native accordions [SB-UI-ACCORDION:38-58]. */
+.site-release-card {
+  width: 100%;
+  max-width: 580px;
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+}
+.site-release-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem var(--card-padding-x);
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(120deg, var(--step-tint), transparent);
+}
+.site-release-header > .sb-icon {
+  color: var(--primary);
+  font-size: 2.25rem;
+  stroke-width: 1.5;
+}
+.site-release-header > div { flex: 1 auto; }
+.site-release-header h3 { font-size: var(--text-xl); }
+.site-releases { padding-block: 0; }
+.site-releases details > :last-child { padding-bottom: 1rem; }
+/* MDX list "ml-6 list-disc" with "mt-2" items [SB-DS-MDX mdx-components.tsx:97-106]. */
+.site-changes {
+  margin-inline-start: 1.5rem;
+  color: var(--foreground-light);
+  list-style-type: disc;
+  overflow-wrap: anywhere;
+}
+.site-changes li + li { margin-top: 0.5rem; }
+.site-changes li::marker { color: var(--primary); }
+
+/* The three window examples share their frame, buttons and highlight.
+   [MBIX-INSTALL _dialogs.scss:5-17,161-176,247-344,350-362,460-506; _ribbon.scss:5-18]
+   Use the same surface and text roles in both themes [SB-TOK semantic.css:145-229]. */
+.install-window {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  font: 400 0.82rem/1.6 "Segoe UI", var(--font-sans);
+  color: var(--foreground);
+  box-shadow: var(--shadow-lg);
+}
+.install-button {
+  padding: 2px 12px;
+  background: var(--background);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 0.76rem;
+}
+.install-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+}
+.install-actions .install-button { min-width: 80px; padding: 4px 22px; font-size: inherit; }
+.install-actions .install-button:first-child { border-color: var(--primary); }
+.install-highlight {
+  border-radius: var(--radius-sm);
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .install-highlight { animation: step-highlight 8s ease-out infinite backwards; }
+  .zip-window .install-actions :last-child { animation-delay: 2s; }
+  .zip-window .install-actions :first-child { animation-delay: 4s; }
+  .vsto-window .install-highlight { animation-duration: 4s; }
+  @keyframes step-highlight {
+    0%, 25%, 100% { outline-color: transparent; }
+    5%, 15% { outline-color: var(--primary); box-shadow: 0 0 12px var(--border-primary-bright); }
+  }
+}
+
+/* File properties [MBIX-INSTALL _dialogs.scss:19-245]. */
+.zip-window { max-width: 460px; }
+.zip-title, .zip-name, .zip-explorer, .zip-attributes, .zip-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.zip-title { padding: 8px 14px; font-size: 0.85rem; line-height: 1.6rem; }
+.zip-close { margin-left: auto; padding-inline: 4px; font-size: 1.2rem; color: var(--foreground-light); }
+.zip-folder {
+  position: relative;
+  flex: none;
+  width: 1em;
+  height: 0.68em;
+  border-radius: 2px;
+  background: hsl(var(--warning-600));
+  font-size: 1rem;
+}
+.zip-folder::before {
+  content: "";
+  position: absolute;
+  top: -0.13em;
+  width: 48%;
+  height: 0.24em;
+  border-radius: 2px 3px 0 0;
+  background: inherit;
+}
+.zip-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  padding-inline: 12px;
+  gap: 2px;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground-light);
+  font-size: 0.72rem;
+}
+.zip-tabs span { padding: 6px 10px; }
+.zip-tabs span:first-child { color: var(--primary); box-shadow: inset 0 -3px var(--primary); }
+.zip-body { padding: 16px 18px; background: var(--background); }
+.zip-name { gap: 10px; margin-bottom: 12px; min-height: 36px; }
+.zip-name .zip-folder { font-size: 1.4rem; }
+.zip-name > :last-child { flex: 1; border: 1px solid var(--border-strong); padding: 4px 8px; border-radius: 2px; }
+.zip-group { border-top: 1px solid var(--border); padding-block: 8px; }
+.zip-row {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding-block: 2px;
+  font-size: 0.78rem;
+}
+.zip-row > :first-child { color: var(--foreground-light); }
+.zip-row > :nth-child(2):last-child { grid-column: 2 / -1; }
+.zip-explorer { gap: 5px; }
+.zip-explorer .zip-folder { font-size: 0.9rem; }
+.zip-attributes { flex-wrap: wrap; gap: 4px 12px; }
+.zip-check { gap: 4px; }
+.zip-check::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--foreground-lighter);
+  border-radius: 2px;
+}
+.zip-security { align-items: start; margin-top: 6px; padding-bottom: 10px; }
+.zip-security > :nth-child(2) { font-size: 0.76rem; color: var(--foreground-light); line-height: 1.4; }
+.zip-checked { margin-top: 4px; }
+.zip-checked::before {
+  content: "✓";
+  font: bold 12px/13px "Segoe UI Symbol", sans-serif;
+  text-align: center;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border: none;
+}
+@media (max-width: 32rem) {
+  .zip-tabs { padding-inline: 6px; }
+  .zip-tabs span { padding: 4px 6px; }
+  .zip-body, .install-actions { padding-inline: 12px; }
+  .zip-row { grid-template-columns: 78px minmax(0, 1fr); gap: 4px; }
+  .zip-row > :nth-child(3) { grid-column: 2; justify-self: start; }
+  .install-actions .install-button { min-width: 0; flex: 1; padding-inline: 4px; }
+}
+
+/* Office installer [MBIX-INSTALL _dialogs.scss:346-506]. */
+.vsto-window { max-width: 580px; }
+.vsto-title, .vsto-prompt, .vsto-info, .vsto-warning { padding: 14px 18px; }
+.vsto-title {
+  padding-block: 9px;
+  font-weight: 600;
+  background: var(--step-tint);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.vsto-prompt, .vsto-info, .vsto-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+}
+.vsto-prompt { justify-content: space-between; padding-block: 20px; }
+.vsto-prompt strong { display: block; margin-bottom: 4px; font-size: var(--text-base); font-weight: 700; }
+.vsto-prompt .sb-icon, .vsto-warning .sb-icon { flex: none; font-size: 2rem; color: var(--primary); }
+.vsto-info {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 1.5rem;
+  background: var(--background);
+  overflow-wrap: anywhere;
+}
+.vsto-info dt { font-weight: 600; }
+.vsto-warning { font-size: 0.78rem; color: var(--foreground-light); }
+.vsto-warning .sb-icon { color: var(--warning); font-size: 1.5rem; }
+.vsto-warning span { color: var(--primary); }
+
+/* Excel illustration [MBIX-INSTALL _ribbon.scss:5-140,164-356].
+   The name box, active headers and selected cell all refer to B2. */
+.excel-window {
+  --columns: 8;
+  --row-height: 24px;
+  container-type: inline-size;
+  font-size: 0.78rem;
+}
+.excel-title, .excel-formula, .excel-tabs, .excel-sheets, .excel-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+}
+.excel-title { padding-block: 10px; }
+.excel-title > :first-child {
+  width: 23px;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: var(--primary-solid);
+  color: var(--primary-solid-foreground);
+}
+.excel-title > :last-child { margin-left: auto; }
+.excel-tabs {
+  gap: 0;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--border);
+}
+.excel-tabs span { padding: 6px 1.5cqi; white-space: nowrap; }
+.excel-tabs .excel-active, .excel-sheets > :nth-child(2) {
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--step-tint);
+  box-shadow: inset 0 -3px var(--primary);
+}
+.excel-formula { padding: 6px 8px; color: var(--foreground-light); }
+.excel-formula > :first-child, .excel-formula > :last-child {
+  padding: 1px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--background);
+}
+.excel-formula > :last-child { flex: 1; align-self: stretch; }
+.excel-sheet {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  border-block: 1px solid var(--border);
+  text-align: center;
+  color: var(--foreground-light);
+  line-height: var(--row-height);
+  font-size: 0.72rem;
+}
+.excel-columns { display: grid; grid-column: 2; grid-template-columns: repeat(var(--columns), 1fr); }
+.excel-rows { display: grid; }
+.excel-columns span, .excel-rows span { box-shadow: inset 1px 1px var(--border); }
+.excel-sheet span:nth-child(2) { background: var(--step-tint); color: var(--primary); font-weight: 600; }
+.excel-cells {
+  --cell-width: calc(100% / var(--columns));
+  position: relative;
+  background-color: var(--background);
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: var(--cell-width) var(--row-height);
+}
+.excel-cells::before {
+  content: "";
+  position: absolute;
+  left: var(--cell-width);
+  top: var(--row-height);
+  width: var(--cell-width);
+  height: var(--row-height);
+  border: 2px solid var(--primary);
+}
+.excel-sheets { padding-block: 0; }
+.excel-sheets > :nth-child(2) { padding: 5px 16px; }
+.excel-status {
+  border-top: 1px solid var(--border);
+  justify-content: space-between;
+  color: var(--foreground-light);
+  font-size: 0.7rem;
+}
+@container (max-width: 610px) { .excel-tabs > :nth-child(n+9) { display: none; } }
+@container (max-width: 500px) {
+  .excel-tabs > :nth-child(n+7), .excel-columns > :nth-child(n+6) { display: none; }
+  .excel-sheet { --columns: 5; }
+}
+@container (max-width: 370px) { .excel-tabs > :nth-child(n+6) { display: none; } }

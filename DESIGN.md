@@ -173,7 +173,7 @@ not UI copy, and are kept as written.
 
 | ID | Source |
 | --- | --- |
-| MBIX-UNBLOCK | [Original mbiXsite guide at e667a74](https://github.com/muhammadbayoumi/mbiXsite/blob/e667a7411c50252ed67f30612ea27691f1833efd/install.html#L66-L218) and its `src/scss/` files at the same commit. The full Windows Properties illustration and four numbered instructions follow the owner's supplied example. |
+| MBIX-INSTALL | [Original mbiXsite guide at e667a74](https://github.com/muhammadbayoumi/mbiXsite/blob/e667a7411c50252ed67f30612ea27691f1833efd/install.html#L33-L408) and its `src/scss/` files at the same commit. The step labels, numbered instructions, release card and application windows follow that guide. |
 
 ## Deviations
 
@@ -181,7 +181,7 @@ Every place the site differs from its Supabase source, and why.
 
 | Where | Supabase does | This site does | Reason / ref |
 | --- | --- | --- | --- |
-| X-addin step 2 | PageSection summary on the left, card on the right | The original Windows illustration on the left and numbered instructions on the right, stacked on narrow screens. The illustration is a single accessible image with no interactive controls. | Owner's reference, MBIX-UNBLOCK. The dark theme adapts the background. The focus sequence respects EXT-MDN-REDUCED-MOTION. |
+| X-addin guide | PageSection summary on the left, card on the right | Each step pairs numbered instructions with a release card or window illustration. Steps 2 and 4 reverse the columns on wide screens. Each window is a single accessible image with no interactive controls. | Owner's reference, MBIX-INSTALL. The page and illustrations use SB-TOK in both themes. Highlight animations respect EXT-MDN-REDUCED-MOTION. |
 | NavMenu | `<ul role="menu">`, `aria-selected` on `<li>` | Plain list of links in a labelled `<nav>`; active link has `aria-current="true"` | A `menu` role is for application menus and needs `menuitem` children; `aria-selected` is not allowed on a list item. EXT-APG-LANDMARK, EXT-MDN-ARIA-CURRENT |
 | NavMenu | `focus-ring` on the `<li>` | `focus-ring` on the `<a>` | The link is what takes focus. SB-DOC-A11Y ("When the focused element is not the thing that should show the ring…") |
 | NavMenu | Row does not scroll | Row scrolls sideways on narrow screens, scrollbar hidden with Supabase's `no-scrollbar` | Eight tabs do not fit 375px. EXT-MDN-OVERFLOW |

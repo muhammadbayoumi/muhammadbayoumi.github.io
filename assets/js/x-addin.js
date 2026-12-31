@@ -75,11 +75,13 @@
   async function showHistory() {
     if (!history.open) return;
     history.removeEventListener('toggle', showHistory);
-    const fallback = list.firstElementChild;
     list.textContent = 'Loading releases…';
     try {
       const rows = await loadPackages();
-      if (!rows.length) return list.replaceChildren(fallback);
+      if (!rows.length) {
+        list.textContent = 'No recent X-addin packages found.';
+        return;
+      }
       list.replaceChildren(...rows.map(({ version, url, date }) => {
         const row = document.createElement('div');
         row.className = 'site-wrap';
@@ -97,11 +99,11 @@
         return row;
       }));
     } catch {
-      list.replaceChildren('Could not load release history. ', fallback);
+      list.textContent = 'Could not load release history. Use the GitHub link below.';
     }
   }
 
-  // Sample timestamps for the Windows Properties illustration [MBIX-UNBLOCK install.html:190-216].
+  // Sample timestamps for the Windows Properties illustration [MBIX-INSTALL install.html:190-216].
   const now = new Date();
   const date = now.toLocaleDateString('en-US', { dateStyle: 'long' });
   const stamp = now.toLocaleDateString('en-US', { dateStyle: 'full' }) + ', ' + now.toLocaleTimeString('en-US');

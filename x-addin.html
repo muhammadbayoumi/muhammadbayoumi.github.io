@@ -52,7 +52,7 @@
   <link rel="stylesheet" href="assets/css/tokens.css"/>
   <link rel="stylesheet" href="assets/css/components.css"/>
   <link rel="stylesheet" href="assets/css/site.css"/>
-  <link rel="stylesheet" href="assets/css/unblock.css"/>
+  <link rel="stylesheet" href="assets/css/x-addin.css"/>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/x-addin.js" defer></script>
 </head>
@@ -63,6 +63,9 @@
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
     <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></symbol>
+    <symbol id="i-file-archive" viewBox="0 0 24 24"><path d="M10 12v-1"/><path d="M10 18v-2"/><path d="M10 7V6"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v16a2 2 0 0 0 .274 1.01"/><circle cx="10" cy="20" r="2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-shield-alert" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
     <!-- Solid marks from Supabase: GitHub [SB-UI-ICON-GITHUB] and LinkedIn [SB-UI-ICON-LINKEDIN]
@@ -160,26 +163,32 @@
       </div>
     </div>
 
-    <!-- Installation content and examples adapted from mbiXsite@e667a74, install.html.
-         Horizontal PageSections [SB-UIP-PAGESECTION PageSection/index.tsx:9-17,68,89,110-116]
-         with cards [SB-UI-CARD card.tsx:10-60] and labels [SB-DS-EX-DETAIL:70-85]. -->
-    <div class="sb-page">
-      <section class="sb-section sb-section--horizontal" id="download" aria-labelledby="s1-title">
-        <div class="sb-section-summary">
-          <p class="sb-card-title site-kv-label">Step 01</p>
+    <!-- Alternating installation steps [MBIX-INSTALL install.html:33-408].
+         Each starts with the instructions in reading order. The application
+         windows illustrate those instructions and have no interactive controls. -->
+    <section class="site-step" id="download" aria-labelledby="s1-title">
+      <div class="sb-page site-step-layout">
+        <div class="site-step-copy">
+          <p class="site-step-tag">Step 01</p>
           <h2 id="s1-title">Download the package</h2>
-          <p class="sb-section-description">Save the ZIP file from the latest X-addin release. The file name includes the version number.</p>
+          <p>The ZIP file contains the installer and the files Excel needs to run the add-in.</p>
+          <ol>
+            <li>Select <strong>Download</strong> to save the latest release.</li>
+            <li>Find the ZIP in your downloads folder. Its name includes the version number.</li>
+          </ol>
         </div>
-        <div class="sb-card">
-          <div class="sb-card-header">
-            <h3 id="download-card-title" aria-live="polite">mbiXaddin <span data-version></span></h3>
-            <div class="site-wrap">
-              <a class="sb-btn sb-btn--default sb-btn--small sb-focus-ring" href="https://github.com/muhammadbayoumi/mbiX-hub/releases" data-version-url="filename">
-                <span class="sb-btn-icon" aria-hidden="true"><svg class="sb-icon"><use href="#i-download"/></svg></span>
-                <span class="sb-btn-label">Find the ZIP on GitHub</span>
-              </a>
-              <a class="sb-text-link sb-focus-ring site-kv-value" href="https://github.com/muhammadbayoumi/mbiX-hub/releases">All releases</a>
+        <!-- [MBIX-INSTALL install.html:44-59] [SB-UI-CARD card.tsx:10-60] -->
+        <article class="sb-card site-release-card" aria-labelledby="download-card-title">
+          <div class="site-release-header">
+            <svg class="sb-icon" aria-hidden="true"><use href="#i-file-archive"/></svg>
+            <div>
+              <h3 id="download-card-title" aria-live="polite">mbiXaddin <span data-version></span></h3>
+              <p class="site-kv-note">Latest stable release</p>
             </div>
+            <a class="sb-btn sb-btn--default sb-btn--small sb-focus-ring" href="https://github.com/muhammadbayoumi/mbiX-hub/releases" data-version-url="filename">
+              <span class="sb-btn-icon" aria-hidden="true"><svg class="sb-icon"><use href="#i-download"/></svg></span>
+              <span class="sb-btn-label">Find the ZIP on GitHub</span>
+            </a>
           </div>
           <!-- Native disclosures [SB-UI-ACCORDION accordion.tsx:38-45,54-58] [EXT-HTML-DETAILS]. -->
           <div class="sb-card-content site-releases">
@@ -189,31 +198,31 @@
             </details>
             <details data-releases>
               <summary class="sb-accordion-trigger">Release history<svg class="sb-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-              <div class="site-kv-value site-stack" data-releases-list aria-live="polite">
-                <a class="sb-text-link sb-focus-ring" href="https://github.com/muhammadbayoumi/mbiX-hub/releases">View releases on GitHub</a>
-              </div>
+              <div class="site-kv-value site-stack" data-releases-list aria-live="polite">See all releases on GitHub below.</div>
             </details>
           </div>
-        </div>
-      </section>
-    </div>
+          <div class="sb-card-footer site-kv-value">
+            <a class="sb-text-link sb-focus-ring" href="https://github.com/muhammadbayoumi/mbiX-hub/releases">View all releases on GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-    <!-- [MBIX-UNBLOCK install.html:66-218] Full Windows example with four instructions.
-         The controls are part of the illustration and stay out of the tab order. -->
-    <section class="site-unblock" id="unblock" aria-labelledby="s2-title">
-      <div class="site-unblock-layout">
-        <div class="site-unblock-copy">
-          <p class="site-unblock-tag">Step 02</p>
-          <h2 id="s2-title">Unblock the File</h2>
+    <!-- [MBIX-INSTALL install.html:66-218] -->
+    <section class="site-step site-step--reverse" id="unblock" aria-labelledby="s2-title">
+      <div class="sb-page site-step-layout">
+        <div class="site-step-copy">
+          <p class="site-step-tag">Step 02</p>
+          <h2 id="s2-title">Unblock the file</h2>
           <p>Windows may block files downloaded from the internet. Only unblock a ZIP file you trust.</p>
           <ol>
-            <li>Right-click your ZIP file (shown as <code>mbiXaddin.zip</code>)</li>
-            <li>Select <strong>Properties</strong> or press <kbd>Alt</kbd>+<kbd>Enter</kbd></li>
-            <li>In the <strong>General</strong> tab, check <strong>Unblock</strong> if present</li>
-            <li>Click <strong>Apply</strong>, then <strong>OK</strong></li>
+            <li>Right-click the ZIP (shown as <code>mbiXaddin.zip</code>).</li>
+            <li>Select <strong>Properties</strong> or press <kbd>Alt</kbd>&nbsp;+&nbsp;<kbd>Enter</kbd>.</li>
+            <li>On the <strong>General</strong> tab, check <strong>Unblock</strong> if available.</li>
+            <li>Click <strong>Apply</strong>, then <strong>OK</strong>.</li>
           </ol>
         </div>
-        <figure class="zip-window" role="img" aria-label="Example of the complete Windows Properties dialog for mbiXaddin.zip. Unblock is checked in the Security section at the bottom of the General tab, above Apply and OK.">
+        <figure class="install-window zip-window" role="img" aria-label="Example of the complete Windows Properties dialog for mbiXaddin.zip. Unblock is checked in the Security section at the bottom of the General tab, above Apply and OK.">
           <div class="zip-title"><span class="zip-folder"></span>mbiXaddin.zip Properties<span class="zip-close">×</span></div>
           <div class="zip-tabs">
             <span>General</span><span>Digital Signatures</span><span>Security</span><span>Details</span><span>Previous Versions</span>
@@ -225,7 +234,7 @@
               <div class="zip-row">
                 <span>Opens with:</span>
                 <span class="zip-explorer"><span class="zip-folder"></span>Windows Explorer</span>
-                <span class="zip-button">Change...</span>
+                <span class="install-button">Change...</span>
               </div>
             </div>
             <div class="zip-group">
@@ -242,50 +251,92 @@
               <div class="zip-row">
                 <span>Attributes:</span>
                 <span class="zip-attributes"><span class="zip-check">Read-only</span><span class="zip-check">Hidden</span></span>
-                <span class="zip-button">Advanced...</span>
+                <span class="install-button">Advanced...</span>
               </div>
               <div class="zip-row zip-security">
                 <span>Security:</span>
                 <span>This file came from another computer and might be blocked to help protect this computer.</span>
-                <span class="zip-check zip-checked">Unblock</span>
+                <span class="zip-check zip-checked install-highlight">Unblock</span>
               </div>
             </div>
           </div>
-          <div class="zip-actions">
-            <span class="zip-button">OK</span><span class="zip-button">Cancel</span><span class="zip-button">Apply</span>
+          <div class="install-actions">
+            <span class="install-button install-highlight">OK</span><span class="install-button">Cancel</span><span class="install-button install-highlight">Apply</span>
           </div>
         </figure>
       </div>
     </section>
 
-    <div class="sb-page">
-      <section class="sb-section sb-section--horizontal" id="install" aria-labelledby="s3-title">
-        <div class="sb-section-summary">
-          <p class="sb-card-title site-kv-label">Step 03</p>
-          <h2 id="s3-title">Run the installer</h2>
-          <ol class="site-steps site-kv-value">
+    <!-- [MBIX-INSTALL install.html:220-282] -->
+    <section class="site-step" id="install" aria-labelledby="s3-title">
+      <div class="sb-page site-step-layout">
+        <div class="site-step-copy">
+          <p class="site-step-tag">Step 03</p>
+          <h2 id="s3-title">Extract and install</h2>
+          <p>Extract the whole package before you run the installer. Keep the files together in the same folder.</p>
+          <ol>
             <li>Right-click the ZIP file and choose <strong>Extract All</strong>.</li>
-            <li>Open the extracted folder and double-click <code>mbiXaddin.vsto</code>.</li>
-            <li>Check that the installer names <strong>mbiXaddin</strong>. If you trust the source, click <strong>Install</strong>.</li>
+            <li>Open the extracted folder.</li>
+            <li>Double-click <code>mbiXaddin.vsto</code>.</li>
+            <li>Check that the installer names <strong>mbiXaddin</strong>. Click <strong>Install</strong> only if you trust the source.</li>
           </ol>
         </div>
-        <figure class="sb-card site-example">
-          <img src="assets/x-addin/installer.png" alt="Office installer for mbiXaddin showing a publisher warning and the Install button." width="454" height="337" loading="lazy"/>
+        <figure class="install-window vsto-window" role="img" aria-label="Microsoft Office Customization Installer showing the publisher warning for mbiXaddin and the Install button next to Don't Install.">
+          <div class="vsto-title">Microsoft Office Customization Installer</div>
+          <div class="vsto-prompt">
+            <div>
+              <strong>Publisher cannot be verified</strong>
+              <p>Are you sure you want to install this customization?</p>
+            </div>
+            <svg class="sb-icon" aria-hidden="true"><use href="#i-globe"/></svg>
+          </div>
+          <dl class="vsto-info">
+            <dt>Name:</dt><dd>mbiXaddin</dd>
+            <dt>From:</dt><dd>C:\mbi\Xaddin\mbiXaddin.vsto</dd>
+            <dt>Publisher:</dt><dd>Muhammad Bayoumi</dd>
+          </dl>
+          <div class="vsto-warning">
+            <svg class="sb-icon" aria-hidden="true"><use href="#i-shield-alert"/></svg>
+            <p>While Office customizations can be useful, they can potentially harm your computer. If you do not trust the source, do not install this software. <span>More Information...</span></p>
+          </div>
+          <div class="install-actions">
+            <span class="install-button install-highlight">Install</span><span class="install-button">Don't Install</span>
+          </div>
         </figure>
-      </section>
+      </div>
+    </section>
 
-      <section class="sb-section sb-section--horizontal" id="excel" aria-labelledby="s4-title">
-        <div class="sb-section-summary">
-          <p class="sb-card-title site-kv-label">Step 04</p>
+    <!-- [MBIX-INSTALL install.html:284-408] -->
+    <section class="site-step site-step--reverse" id="excel" aria-labelledby="s4-title">
+      <div class="sb-page site-step-layout">
+        <div class="site-step-copy">
+          <p class="site-step-tag">Step 04</p>
           <h2 id="s4-title">Open Excel</h2>
-          <p class="sb-section-description">Open a workbook and select <strong>RateX</strong> next to Home on the ribbon. On first use, wait for Setup to finish downloading the add-in’s files.</p>
+          <p>Look for the new <strong>mbiX</strong> tab next to Home on the Excel ribbon.</p>
+          <ol>
+            <li>Open a workbook in Excel for Windows.</li>
+            <li>Select <strong>mbiX</strong> on the ribbon.</li>
+            <li>On first use, wait for <strong>Setup</strong> to finish downloading the add-in’s files.</li>
+          </ol>
           <p class="site-kv-actions site-kv-value"><a class="sb-text-link sb-focus-ring" href="https://muhammadbayoumi.github.io/mbiXsite/help-center.html">Troubleshoot a missing tab</a></p>
         </div>
-        <figure class="sb-card site-example">
-          <img src="assets/x-addin/ribbon.png" alt="The RateX tab selected on the Excel ribbon next to Home." width="454" height="202" loading="lazy"/>
+        <figure class="install-window excel-window" role="img" aria-label="Excel workbook with the mbiX tab selected between Home and Insert on the ribbon.">
+          <div class="excel-title"><span>X</span>Book1 - Excel<span>─　 □　 ×</span></div>
+          <div class="excel-tabs">
+            <span>File</span><span>Home</span><span class="excel-active">mbiX</span><span>Insert</span><span>Draw</span>
+            <span>Page Layout</span><span>Formulas</span><span>Data</span><span>Review</span><span>View</span>
+          </div>
+          <div class="excel-formula"><span>B2　▾</span><span>×　✓　<i>ƒx</i></span><span></span></div>
+          <div class="excel-sheet">
+            <div class="excel-columns"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
+            <div class="excel-rows"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+            <div class="excel-cells"></div>
+          </div>
+          <div class="excel-sheets"><span>‹　›</span><span>Sheet1</span><span>＋</span></div>
+          <div class="excel-status"><span>Ready</span><span>−　━━━━●━━　＋　100%</span></div>
         </figure>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer of supabase.com [SB-WWW-FOOTER apps/www/components/Footer/index.tsx:77-259] -->

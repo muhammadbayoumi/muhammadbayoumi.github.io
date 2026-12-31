@@ -11,7 +11,7 @@ layout rule has a cited source, and new work must follow the same rules.
 ```
 index.html                 the home page
 x-addin.html               X-addin installation guide for Excel on Windows
-assets/x-addin/            illustrations from the original mbiXsite guide
+assets/css/x-addin.css     installation steps and theme-aware Windows and Excel illustrations
 assets/js/x-addin.js       latest ZIP, release notes and release history from mbiX-hub
 cv.html                    the CV as a printable document (content from the LinkedIn profile)
 assets/vendor/supabase/    Supabase colour tokens, unmodified (Apache-2.0)
@@ -24,7 +24,7 @@ assets/js/main.js          theme menu, section tabs, on-this-page list, printing
 
 Third-party licences: Supabase (Apache-2.0) in `assets/vendor/supabase/LICENSE`,
 Tailwind CSS (MIT) in `assets/vendor/tailwind/LICENSE`, Lucide icons (ISC) inline in
-`index.html`.
+`index.html`, `cv.html` and `x-addin.html`.
 
 ## Updating the CV
 
