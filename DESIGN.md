@@ -116,10 +116,8 @@ not UI copy, and are kept as written.
 | SB-UI-BADGE | [`packages/ui/src/components/shadcn/ui/badge.tsx`](https://github.com/supabase/supabase/blob/e3febf3b632a24bca72d73fd644f83a983f7cf84/packages/ui/src/components/shadcn/ui/badge.tsx) |
 | SB-UI-CARD | [`packages/ui/src/components/shadcn/ui/card.tsx`](https://github.com/supabase/supabase/blob/e3febf3b632a24bca72d73fd644f83a983f7cf84/packages/ui/src/components/shadcn/ui/card.tsx) |
 | SB-UI-SEPARATOR | [`packages/ui/src/components/shadcn/ui/separator.tsx`](https://github.com/supabase/supabase/blob/e3febf3b632a24bca72d73fd644f83a983f7cf84/packages/ui/src/components/shadcn/ui/separator.tsx) |
-| SB-UI-DROPDOWN | [`packages/ui/src/components/shadcn/ui/dropdown-menu.tsx`](https://github.com/supabase/supabase/blob/e3febf3b632a24bca72d73fd644f83a983f7cf84/packages/ui/src/components/shadcn/ui/dropdown-menu.tsx) |
 | SB-UI-NAVMENU | [`packages/ui/src/components/NavMenu/index.tsx`](https://github.com/supabase/supabase/blob/e3febf3b632a24bca72d73fd644f83a983f7cf84/packages/ui/src/components/NavMenu/index.tsx) |
 | SB-UI-FLOATINGPLATE | [`packages/ui/src/components/FloatingPlate/FloatingPlate.tsx`](https://github.com/supabase/supabase/blob/e3febf3b632a24bca72d73fd644f83a983f7cf84/packages/ui/src/components/FloatingPlate/FloatingPlate.tsx) |
-| SB-UI-THEMES | [`packages/ui/src/components/ThemeProvider/singleThemes.ts`](https://github.com/supabase/supabase/blob/e3febf3b632a24bca72d73fd644f83a983f7cf84/packages/ui/src/components/ThemeProvider/singleThemes.ts) |
 | SB-UI-ICONBASE | [`packages/ui/src/components/Icon/IconBase.tsx`](https://github.com/supabase/supabase/blob/e3febf3b632a24bca72d73fd644f83a983f7cf84/packages/ui/src/components/Icon/IconBase.tsx) — 16×16 viewBox |
 | SB-UI-ICON-GITHUB | [`packages/ui/src/components/Icon/icons/IconGitHubSolid/IconGitHubSolid.tsx`](https://github.com/supabase/supabase/blob/e3febf3b632a24bca72d73fd644f83a983f7cf84/packages/ui/src/components/Icon/icons/IconGitHubSolid/IconGitHubSolid.tsx) |
 | SB-UI-ICON-EMAIL | [`packages/ui/src/static/icons/email-icon.svg`](https://github.com/supabase/supabase/blob/e3febf3b632a24bca72d73fd644f83a983f7cf84/packages/ui/src/static/icons/email-icon.svg) — solid envelope |
@@ -149,13 +147,12 @@ not UI copy, and are kept as written.
 | TW | Tailwind CSS 4.2.4: [`theme.css`](https://cdn.jsdelivr.net/npm/tailwindcss@4.2.4/theme.css), [`preflight.css`](https://cdn.jsdelivr.net/npm/tailwindcss@4.2.4/preflight.css), [`dist/lib.js`](https://cdn.jsdelivr.net/npm/tailwindcss@4.2.4/dist/lib.js) (utility output) — MIT | Supabase pins `tailwindcss: ^4.2.4` (`pnpm-workspace.yaml:47`); a class means what Tailwind compiles it to |
 | LUCIDE | [lucide-static 0.436.0](https://cdn.jsdelivr.net/npm/lucide-static@0.436.0/icons/) — ISC | `icons.mdx`: "We rely on Lucide"; `packages/ui` pins `lucide-react ^0.436.0` |
 | EXT-NEXT-THEMES | [next-themes](https://github.com/pacocoursey/next-themes) — pre-paint script, `data-theme`, storage key, `disableTransitionOnChange` | Supabase's ThemeProvider wraps next-themes (SB-COMMON-PROVIDERS) |
-| EXT-RADIX-DROPDOWN | [Radix Dropdown Menu — keyboard interactions](https://www.radix-ui.com/primitives/docs/components/dropdown-menu#keyboard-interactions) | `dropdown-menu.tsx` is built on Radix |
 
 ### Tier 3 — Standards
 
 | ID | Source |
 | --- | --- |
-| EXT-APG-MENU-BUTTON | [WAI-ARIA APG: Menu Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) |
+| EXT-APG-BUTTON | [WAI-ARIA APG Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) — toggle buttons and `aria-pressed` |
 | EXT-APG-LANDMARK | [WAI-ARIA APG: Navigation landmark](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/navigation.html) |
 | EXT-MDN-ARIA-CURRENT | [MDN: aria-current](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current) |
 | EXT-MDN-OVERFLOW | [MDN: overflow-x](https://developer.mozilla.org/en-US/docs/Web/CSS/overflow-x) |
@@ -169,21 +166,29 @@ not UI copy, and are kept as written.
 | EXT-MDN-ATTR | [MDN: attr()](https://developer.mozilla.org/en-US/docs/Web/CSS/attr) — printing a link's address |
 | EXT-HTML-BUTTON | [HTML: the button element — content model is phrasing content](https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element) |
 
+### Installation guide
+
+| ID | Source |
+| --- | --- |
+| MBIX-INSTALL | [Original mbiXsite guide at e667a74](https://github.com/muhammadbayoumi/mbiXsite/blob/e667a7411c50252ed67f30612ea27691f1833efd/install.html#L33-L408) and its `src/scss/` files at the same commit. The step labels, numbered instructions, release card and application windows follow that guide. |
+
 ## Deviations
 
 Every place the site differs from its Supabase source, and why.
 
 | Where | Supabase does | This site does | Reason / ref |
 | --- | --- | --- | --- |
+| X-addin guide | PageSection summary on the left, card on the right | Each step pairs numbered instructions with a release card or window illustration. Steps 2 and 4 reverse the columns on wide screens. Each window is a single accessible image with no interactive controls. | Owner's reference, MBIX-INSTALL. The page and illustrations use SB-TOK in both themes. Highlight animations respect EXT-MDN-REDUCED-MOTION. |
+| Installation backgrounds and releases | Card content is visible by default | The guide uses plain backgrounds. Gridlines appear only inside the Excel worksheet. The package summary keeps the ZIP link visible and opens directly to the release notes. | Owner's request. SB-UI-CARD, SB-UI-ACCORDION and EXT-HTML-DETAILS. |
+| Shared X-addin guide | Site navigation and footer surround the content | The standalone guide at `/x/` omits both. The theme switcher sits beside Download. | Owner's request to share only the guide. SB-DS-THEMESWITCHER, SB-UIP-PAGEHEADER and MBIX-INSTALL. |
 | NavMenu | `<ul role="menu">`, `aria-selected` on `<li>` | Plain list of links in a labelled `<nav>`; active link has `aria-current="true"` | A `menu` role is for application menus and needs `menuitem` children; `aria-selected` is not allowed on a list item. EXT-APG-LANDMARK, EXT-MDN-ARIA-CURRENT |
 | NavMenu | `focus-ring` on the `<li>` | `focus-ring` on the `<a>` | The link is what takes focus. SB-DOC-A11Y ("When the focused element is not the thing that should show the ring…") |
-| NavMenu | Row does not scroll | Row scrolls sideways on narrow screens, scrollbar hidden with Supabase's `no-scrollbar` | Seven tabs do not fit 375px. EXT-MDN-OVERFLOW |
+| NavMenu | Row does not scroll | Row scrolls sideways on narrow screens, scrollbar hidden with Supabase's `no-scrollbar` | Eight tabs do not fit 375px. EXT-MDN-OVERFLOW |
 | TopNavigation | Inner row `max-w-site` (128rem) with `border-l border-r` (framed docs layout) | Inner row uses PageContainer width, no side borders | The page has no framed sidebar layout; header and content line up. SB-UIP-PAGECONTAINER |
 | TopNavigation | Title is an `<h1>` | Title is a link to the top | The page already has its `<h1>`. EXT-WCAG-HEADINGS |
 | MetricCard label | CardTitle (`<h3>`) | `<p>` with the same classes | The cards come before the first `<h2>`; an `<h3>` there breaks heading order. EXT-WCAG-HEADINGS |
 | Button icon container | `<div aria-hidden>` | `<span aria-hidden>` with the same classes | A `<button>` only accepts phrasing content. EXT-HTML-BUTTON |
-| Theme trigger | Icon only, no accessible name in `theme-switcher-dropdown.tsx` | Adds `<span class="sr-only">Toggle theme</span>` | Taken from SB-UIP-THEMETOGGLE:56; SB-DOC-A11Y requires a name for non-image icons |
-| DropdownMenu | Radix positioning (Floating UI) and `tw-animate-css` enter/exit | Fixed below-right placement (`align="end"`, `sideOffset` 4); no animation | No build step and no vendored animation source. SB-UI-DROPDOWN:81, SB-DS-THEMESWITCHER:54 |
+| Theme button | Opens a menu with three choices | The sun or moon button toggles dark mode with one press. Its accessible name stays `Dark mode` and `aria-pressed` reflects the active state. The site remembers the choice and starts in light mode by default. | Owner's request. SB-DS-THEMESWITCHER, SB-UIP-THEMETOGGLE, EXT-APG-BUTTON and EXT-NEXT-THEMES. |
 | Hero title | PageHeaderTitle uses `heading-title` (text-2xl) | Typography h1 classes (text-4xl, lg:text-5xl) via `className` | A personal page's name is the page's main heading. SB-DS-TYPO-EX `typography-h1.tsx` |
 | Footer | Security band ("We protect your data", SOC2/HIPAA/ISO) above the body (:88-110) | Left out; the gradient rule under it (:111) is kept as the footer's top edge | The band is Supabase's own compliance claims |
 | Footer | Newsletter form (:168-204) | One line of copy in its place, styled as the form's lead (:178) | There is no newsletter to sign up for |

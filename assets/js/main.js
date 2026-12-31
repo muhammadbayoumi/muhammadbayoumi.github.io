@@ -13,113 +13,39 @@ document.querySelectorAll('[data-current-year]').forEach(el => {
 });
 
 // ── Theme ──
-// next-themes behaviour [EXT-NEXT-THEMES] with Supabase's settings: themes dark/light,
-// default "system", attribute data-theme, storage key "theme", no transitions while
-// switching [SB-COMMON-PROVIDERS packages/common/Providers.tsx:22-26].
-const STORAGE_KEY = 'theme';
-const media = window.matchMedia('(prefers-color-scheme: dark)');
-
-const readTheme = () => {
-  try { return localStorage.getItem(STORAGE_KEY) || 'system'; } catch { return 'system'; }
+// The pre-paint script restores the saved choice [EXT-NEXT-THEMES].
+// A native toggle button supports click, Space and Enter [EXT-APG-BUTTON].
+const themeButton = document.getElementById('theme-trigger');
+const root = document.documentElement;
+const updateThemeButton = () => {
+  const dark = root.dataset.theme === 'dark';
+  themeButton.setAttribute('aria-pressed', String(dark));
+  themeButton.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
 };
-const resolve = theme => (theme === 'system' ? (media.matches ? 'dark' : 'light') : theme);
 
 const applyTheme = theme => {
-  const resolved = resolve(theme);
-  // disableTransitionOnChange: suspend transitions for one frame [EXT-NEXT-THEMES]
+  // Suspend transitions for one frame [EXT-NEXT-THEMES disableTransitionOnChange].
   const style = document.createElement('style');
   style.textContent = '*,*::before,*::after{transition:none!important}';
   document.head.appendChild(style);
-  document.documentElement.setAttribute('data-theme', resolved);
-  document.documentElement.style.colorScheme = resolved;
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
+  updateThemeButton();
   window.getComputedStyle(document.body);
   requestAnimationFrame(() => style.remove());
-  // Trigger icon: Sun when light, Moon otherwise [SB-DS-THEMESWITCHER theme-switcher-dropdown.tsx:45-51]
-  document.querySelectorAll('[data-theme-icon]').forEach(icon => {
-    // SVG elements have no .hidden property; toggle the attribute that preflight hides.
-    icon.toggleAttribute('hidden', icon.getAttribute('data-theme-icon') !== (resolved === 'light' ? 'light' : 'dark'));
-  });
-  menuItems.forEach(item => {
-    const checked = item.dataset.value === theme;
-    item.setAttribute('aria-checked', String(checked));
-    item.setAttribute('data-state', checked ? 'checked' : 'unchecked');
-  });
 };
 
-const setTheme = theme => {
-  try { localStorage.setItem(STORAGE_KEY, theme); } catch { /* storage blocked: theme lasts for this visit */ }
+updateThemeButton();
+themeButton.addEventListener('click', () => {
+  const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   applyTheme(theme);
-};
-
-media.addEventListener('change', () => {
-  if (readTheme() === 'system') applyTheme('system');
+  try { localStorage.setItem('theme', theme); } catch { /* Storage unavailable. */ }
 });
 
-// ── Theme menu ──
-// Menu button pattern [EXT-APG-MENU-BUTTON] with the keyboard map Radix DropdownMenu
-// implements [EXT-RADIX-DROPDOWN]: Enter/Space/ArrowDown open on the first item,
-// ArrowUp opens on the last, arrows move without wrapping, Home/End jump,
-// Escape closes and returns focus, Tab and outside clicks close.
-const trigger = document.getElementById('theme-trigger');
-const menu = document.getElementById('theme-menu');
-const menuItems = [...menu.querySelectorAll('[role="menuitemradio"]')];
-
-const isOpen = () => trigger.getAttribute('aria-expanded') === 'true';
-
-const openMenu = focusIndex => {
-  menu.hidden = false;
-  trigger.setAttribute('aria-expanded', 'true');
-  trigger.setAttribute('data-state', 'open');
-  menu.setAttribute('data-state', 'open');
-  menuItems[focusIndex].focus();
-};
-
-const closeMenu = ({ restoreFocus = true } = {}) => {
-  if (!isOpen()) return;
-  menu.hidden = true;
-  trigger.setAttribute('aria-expanded', 'false');
-  trigger.setAttribute('data-state', 'closed');
-  menu.setAttribute('data-state', 'closed');
-  if (restoreFocus) trigger.focus();
-};
-
-trigger.addEventListener('click', () => (isOpen() ? closeMenu() : openMenu(0)));
-trigger.addEventListener('keydown', e => {
-  if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    openMenu(0);
-  } else if (e.key === 'ArrowUp') {
-    e.preventDefault();
-    openMenu(menuItems.length - 1);
-  }
+// Keep other open pages in sync with the saved choice [EXT-NEXT-THEMES].
+window.addEventListener('storage', event => {
+  if (event.key === 'theme') applyTheme(event.newValue === 'dark' ? 'dark' : 'light');
 });
-
-menu.addEventListener('keydown', e => {
-  const i = menuItems.indexOf(document.activeElement);
-  const focusAt = n => menuItems[Math.max(0, Math.min(menuItems.length - 1, n))].focus();
-  switch (e.key) {
-    case 'ArrowDown': e.preventDefault(); focusAt(i + 1); break;
-    case 'ArrowUp': e.preventDefault(); focusAt(i - 1); break;
-    case 'Home': e.preventDefault(); focusAt(0); break;
-    case 'End': e.preventDefault(); focusAt(menuItems.length - 1); break;
-    case 'Escape': e.preventDefault(); closeMenu(); break;
-    case 'Tab': closeMenu({ restoreFocus: false }); break;
-  }
-});
-
-menuItems.forEach(item => {
-  item.addEventListener('click', () => {
-    setTheme(item.dataset.value);
-    closeMenu();
-  });
-  item.addEventListener('pointermove', () => item.focus());
-});
-
-document.addEventListener('pointerdown', e => {
-  if (isOpen() && !menu.contains(e.target) && !trigger.contains(e.target)) closeMenu({ restoreFocus: false });
-});
-
-applyTheme(readTheme());
 
 // ── Printing ──
 // Paper is printed in the light theme, then the chosen theme comes back
@@ -141,16 +67,16 @@ window.addEventListener('afterprint', () => {
 // `scroll-mt-(--header-height)` needs the real header height [SB-DOC-SKIP skip-to-content.mdx "Usage"].
 const header = document.getElementById('site-header');
 const setHeaderHeight = () =>
-  document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+  document.documentElement.style.setProperty('--header-height', (header?.offsetHeight ?? 0) + 'px');
 setHeaderHeight();
-new ResizeObserver(setHeaderHeight).observe(header);
+if (header) new ResizeObserver(setHeaderHeight).observe(header);
 
 // ── Section tabs ──
 // NavMenuItem shows data-state="active" [SB-UI-NAVMENU NavMenu/index.tsx:33-34]; the link
 // carries aria-current instead of aria-selected [EXT-MDN-ARIA-CURRENT] — see Deviations.
-const tabItems = [...document.querySelectorAll('.sb-navmenu-item')];
-const tabLinks = tabItems.map(li => li.querySelector('a'));
-const sections = tabLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+// Only local anchors track scrolling. A separate page keeps its own aria-current="page".
+const tabLinks = [...document.querySelectorAll('.sb-navmenu-item > a[href^="#"]')];
+const sections = tabLinks.map(a => document.getElementById(a.hash.slice(1))).filter(Boolean);
 
 // Scroll only the tab row sideways; scrollIntoView() would also move the page
 // and cut short a smooth scroll that is under way.
@@ -163,14 +89,15 @@ const keepTabVisible = li => {
 };
 
 const setActive = id => {
-  tabItems.forEach((li, n) => {
-    const active = tabLinks[n].getAttribute('href') === '#' + id;
+  tabLinks.forEach(link => {
+    const li = link.parentElement;
+    const active = link.hash === '#' + id;
     li.setAttribute('data-state', active ? 'active' : 'inactive');
     if (active) {
-      tabLinks[n].setAttribute('aria-current', 'true');
+      link.setAttribute('aria-current', 'true');
       keepTabVisible(li);
     } else {
-      tabLinks[n].removeAttribute('aria-current');
+      link.removeAttribute('aria-current');
     }
   });
 };

@@ -6,7 +6,7 @@
   Content: the owner's LinkedIn profile as read on 2026-09-26. The page prints
   as the CV itself (Print, or the browser's Save as PDF).
 -->
-<html lang="en" data-theme="dark" style="color-scheme: dark">
+<html lang="en" data-theme="light" style="color-scheme: light">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -23,19 +23,15 @@
   <meta name="theme-color" content="#1E1E1E"/>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
 
-  <!-- Theme before first paint, as next-themes does [EXT-NEXT-THEMES], configured like
-       Supabase: themes dark/light, default "system", attribute data-theme, storage key "theme"
-       [SB-COMMON-PROVIDERS packages/common/Providers.tsx:22-26] -->
+  <!-- Restore the saved theme before first paint [EXT-NEXT-THEMES].
+       Light is the default when there is no explicit choice. -->
   <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('theme') || 'system';
-        var r = t === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
-        if (r !== 'dark' && r !== 'light') r = 'dark';
-        document.documentElement.setAttribute('data-theme', r);
-        document.documentElement.style.colorScheme = r;
-      } catch (e) {}
-    })();
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.documentElement.style.colorScheme = 'dark';
+      }
+    } catch {}
   </script>
 
   <!-- Fonts of the design-system site [SB-DS-FONTS apps/design-system/lib/fonts.ts] -->
@@ -66,7 +62,6 @@
     <symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /><path d="M10 6h4" /><path d="M10 10h4" /><path d="M10 14h4" /><path d="M10 18h4" /></symbol>
     <symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></symbol>
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
-    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></symbol>
     <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol>
@@ -103,35 +98,16 @@
       <div class="sb-page sb-topnav-inner">
         <a class="sb-topnav-title sb-focus-ring" href="./">Muhammad Bayoumi</a>
         <div class="site-actions">
-          <!-- ThemeSwitcherDropdown [SB-DS-THEMESWITCHER apps/design-system/components/theme-switcher-dropdown.tsx:39-68];
-               sr-only name from ThemeToggle [SB-UIP-THEMETOGGLE packages/ui-patterns/src/ThemeToggle.tsx:56];
-               keyboard behaviour: menu button pattern [EXT-APG-MENU-BUTTON] as Radix implements it [EXT-RADIX-DROPDOWN] -->
-          <div class="site-menu">
-            <button class="sb-btn sb-btn--text sb-btn--tiny sb-btn--icon sb-focus-ring" type="button" id="theme-trigger"
-                    aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" data-state="closed">
-              <span class="sb-btn-icon" aria-hidden="true">
-                <svg class="sb-icon" data-theme-icon="dark"><use href="#i-moon"/></svg>
-                <svg class="sb-icon" data-theme-icon="light" hidden><use href="#i-sun"/></svg>
-              </span>
-              <span class="sr-only">Toggle theme</span>
-            </button>
-            <div class="sb-dropdown site-menu-content" id="theme-menu" role="menu" aria-labelledby="theme-trigger" hidden>
-              <div class="sb-dropdown-label">Theme</div>
-              <div class="sb-dropdown-separator" role="separator"></div>
-              <!-- options and their order: singleThemes [SB-UI-THEMES packages/ui/src/components/ThemeProvider/singleThemes.ts:6-10] -->
-              <div role="group">
-                <button class="sb-dropdown-radio" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-value="system">
-                  <span class="sb-dropdown-indicator" aria-hidden="true"><svg class="sb-icon"><use href="#i-circle"/></svg></span>System
-                </button>
-                <button class="sb-dropdown-radio" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-value="dark">
-                  <span class="sb-dropdown-indicator" aria-hidden="true"><svg class="sb-icon"><use href="#i-circle"/></svg></span>Dark
-                </button>
-                <button class="sb-dropdown-radio" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-value="light">
-                  <span class="sb-dropdown-indicator" aria-hidden="true"><svg class="sb-icon"><use href="#i-circle"/></svg></span>Light
-                </button>
-              </div>
-            </div>
-          </div>
+          <!-- Icon button [SB-DS-THEMESWITCHER theme-switcher-dropdown.tsx:44-51].
+               Stable accessible name [SB-UIP-THEMETOGGLE ThemeToggle.tsx:56] [EXT-APG-BUTTON]. -->
+          <button class="sb-btn sb-btn--text sb-btn--tiny sb-btn--icon sb-focus-ring" type="button"
+                  id="theme-trigger" aria-pressed="false">
+            <span class="sb-btn-icon" aria-hidden="true">
+              <svg class="sb-icon" data-theme-icon="dark"><use href="#i-moon"/></svg>
+              <svg class="sb-icon" data-theme-icon="light"><use href="#i-sun"/></svg>
+            </span>
+            <span class="sr-only">Dark mode</span>
+          </button>
         </div>
       </div>
     </div>
@@ -149,6 +125,7 @@
             <div class="sb-sidenav-title">Pages</div>
             <a class="sb-sidenav-item sb-focus-ring" href="./">Home</a>
             <a class="sb-sidenav-item sb-focus-ring" href="cv.html" data-state="active" aria-current="page">CV</a>
+            <a class="sb-sidenav-item sb-focus-ring" href="x-addin.html">X-addin</a>
           </div>
           <div class="sb-sidenav-group">
             <div class="sb-sidenav-title">On this page</div>
@@ -350,7 +327,7 @@
 
               <h3>Tools</h3>
               <ul>
-                <li><a href="https://muhammadbayoumi.github.io/mbiXsite/install.html">mbiX Xadd-in for Excel</a> — an Excel VSTO add-in that syncs Google Sheets data into a local SQLite database through a full ETL pipeline</li>
+                <li><a href="x-addin.html">X-addin for Excel</a> — an Excel VSTO add-in that syncs Google Sheets data into a local SQLite database through a full ETL pipeline</li>
                 <li><a href="https://github.com/muhammadbayoumi/ScrapeX">ScrapeX for Chrome</a> — a Chrome extension and local engine that collects web data into a SQLite warehouse feeding the mbiX add-in</li>
                 <li><a href="https://github.com/muhammadbayoumi/Detecting-redundant-relationships">Redundant relationship detection</a> — an algorithm that flags redundant logic links in Primavera P6 schedules</li>
                 <li>Spiral Reinforcement Detailing Sheet — Shape Code 77: helical reinforcement geometry and spiral bar counts (BS 8666:2005), with the steps to produce shop drawings in AutoCAD Structural Detailing</li>
@@ -473,7 +450,7 @@
             <div>
               <h3 class="sb-www-footer-heading">Projects</h3>
               <ul class="sb-www-footer-links">
-                <li><a class="sb-www-footer-link sb-focus-ring" href="https://muhammadbayoumi.github.io/mbiXsite/install.html">mbiX Xadd-in</a></li>
+                <li><a class="sb-www-footer-link sb-focus-ring" href="x-addin.html">X-addin</a></li>
                 <li><a class="sb-www-footer-link sb-focus-ring" href="https://muhammadbayoumi.github.io/mbiXsite/scrapex-install.html">ScrapeX</a></li>
                 <li><a class="sb-www-footer-link sb-focus-ring" href="https://github.com/muhammadbayoumi/Detecting-redundant-relationships">Redundant relationship detection</a></li>
               </ul>
