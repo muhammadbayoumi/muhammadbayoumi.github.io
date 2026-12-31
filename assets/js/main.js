@@ -148,9 +148,9 @@ new ResizeObserver(setHeaderHeight).observe(header);
 // ── Section tabs ──
 // NavMenuItem shows data-state="active" [SB-UI-NAVMENU NavMenu/index.tsx:33-34]; the link
 // carries aria-current instead of aria-selected [EXT-MDN-ARIA-CURRENT] — see Deviations.
-const tabItems = [...document.querySelectorAll('.sb-navmenu-item')];
-const tabLinks = tabItems.map(li => li.querySelector('a'));
-const sections = tabLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+// Only local anchors track scrolling. A separate page keeps its own aria-current="page".
+const tabLinks = [...document.querySelectorAll('.sb-navmenu-item > a[href^="#"]')];
+const sections = tabLinks.map(a => document.getElementById(a.hash.slice(1))).filter(Boolean);
 
 // Scroll only the tab row sideways; scrollIntoView() would also move the page
 // and cut short a smooth scroll that is under way.
@@ -163,14 +163,15 @@ const keepTabVisible = li => {
 };
 
 const setActive = id => {
-  tabItems.forEach((li, n) => {
-    const active = tabLinks[n].getAttribute('href') === '#' + id;
+  tabLinks.forEach(link => {
+    const li = link.parentElement;
+    const active = link.hash === '#' + id;
     li.setAttribute('data-state', active ? 'active' : 'inactive');
     if (active) {
-      tabLinks[n].setAttribute('aria-current', 'true');
+      link.setAttribute('aria-current', 'true');
       keepTabVisible(li);
     } else {
-      tabLinks[n].removeAttribute('aria-current');
+      link.removeAttribute('aria-current');
     }
   });
 };

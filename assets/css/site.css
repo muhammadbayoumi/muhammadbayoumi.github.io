@@ -137,6 +137,39 @@ main:focus {
   gap: calc(var(--spacing) * 2);
 }
 
+/* X-addin guide. Card content "p-6" [SB-DS-EX-DETAIL:70-85] with a centred
+   illustration, "flex items-center justify-center" [SB-UI-BUTTON Button.tsx:14-35].
+   Preflight keeps each example within its column [TW preflight.css, img]. */
+.site-example {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--spacing) * 6);
+}
+/* Steps and notes use MDX list spacing and colour [SB-DS-MDX mdx-components.tsx:97-106]
+   "ml-6", "mt-2", "text-foreground-light", "list-decimal" / "list-disc" [TW]. */
+.site-steps,
+.site-changes {
+  margin-inline-start: calc(var(--spacing) * 6);
+  color: var(--foreground-light);
+  list-style-type: decimal;
+}
+.site-changes {
+  list-style-type: disc;
+}
+.site-steps li,
+.site-changes li {
+  margin-top: calc(var(--spacing) * 2);
+}
+/* Accordion triggers supply their own "py-4". Only the expanded content needs
+   "pb-4" [SB-UI-ACCORDION accordion.tsx:38-45,54-58]. */
+.site-releases {
+  padding-block: 0;
+}
+.site-releases details > :last-child {
+  padding-bottom: calc(var(--spacing) * 4);
+}
+
 /* ═══════════════ CV page: document layout ═══════════════
    Sidebar + content, as the design-system app lays out its docs
    [SB-DS-APP-LAYOUT apps/design-system/app/(app)/layout.tsx:19-29] and as each doc

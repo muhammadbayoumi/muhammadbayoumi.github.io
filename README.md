@@ -10,6 +10,9 @@ layout rule has a cited source, and new work must follow the same rules.
 
 ```
 index.html                 the home page
+x-addin.html               X-addin installation guide for Excel on Windows
+assets/x-addin/            illustrations from the original mbiXsite guide
+assets/js/x-addin.js       latest ZIP, release notes and release history from mbiX-hub
 cv.html                    the CV as a printable document (content from the LinkedIn profile)
 assets/vendor/supabase/    Supabase colour tokens, unmodified (Apache-2.0)
 assets/vendor/tailwind/    Tailwind preflight (MIT)

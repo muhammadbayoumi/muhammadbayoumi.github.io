@@ -177,7 +177,7 @@ Every place the site differs from its Supabase source, and why.
 | --- | --- | --- | --- |
 | NavMenu | `<ul role="menu">`, `aria-selected` on `<li>` | Plain list of links in a labelled `<nav>`; active link has `aria-current="true"` | A `menu` role is for application menus and needs `menuitem` children; `aria-selected` is not allowed on a list item. EXT-APG-LANDMARK, EXT-MDN-ARIA-CURRENT |
 | NavMenu | `focus-ring` on the `<li>` | `focus-ring` on the `<a>` | The link is what takes focus. SB-DOC-A11Y ("When the focused element is not the thing that should show the ring…") |
-| NavMenu | Row does not scroll | Row scrolls sideways on narrow screens, scrollbar hidden with Supabase's `no-scrollbar` | Seven tabs do not fit 375px. EXT-MDN-OVERFLOW |
+| NavMenu | Row does not scroll | Row scrolls sideways on narrow screens, scrollbar hidden with Supabase's `no-scrollbar` | Eight tabs do not fit 375px. EXT-MDN-OVERFLOW |
 | TopNavigation | Inner row `max-w-site` (128rem) with `border-l border-r` (framed docs layout) | Inner row uses PageContainer width, no side borders | The page has no framed sidebar layout; header and content line up. SB-UIP-PAGECONTAINER |
 | TopNavigation | Title is an `<h1>` | Title is a link to the top | The page already has its `<h1>`. EXT-WCAG-HEADINGS |
 | MetricCard label | CardTitle (`<h3>`) | `<p>` with the same classes | The cards come before the first `<h2>`; an `<h3>` there breaks heading order. EXT-WCAG-HEADINGS |
