@@ -24,8 +24,9 @@
     document.querySelector('[data-version]').textContent = version;
     document.querySelectorAll('[data-version-url]').forEach(link => {
       link.href = url;
-      link.querySelector('.sb-btn-label').textContent = link.dataset.versionUrl === 'filename'
-        ? version + '.zip' : 'Download ZIP';
+      if (link.dataset.versionUrl === 'filename') {
+        link.querySelector('.sb-btn-label').textContent = version + '.zip';
+      }
     });
     if (typeof notes !== 'string' || !notes.trim()) return;
     const changes = document.querySelector('[data-version-notes]');
@@ -99,6 +100,13 @@
       list.replaceChildren('Could not load release history. ', fallback);
     }
   }
+
+  // Sample timestamps for the Windows Properties illustration [MBIX-UNBLOCK install.html:190-216].
+  const now = new Date();
+  const date = now.toLocaleDateString('en-US', { dateStyle: 'long' });
+  const stamp = now.toLocaleDateString('en-US', { dateStyle: 'full' }) + ', ' + now.toLocaleTimeString('en-US');
+  document.querySelectorAll('[data-zip-time]').forEach(el => { el.textContent = stamp; });
+  document.querySelectorAll('[data-zip-date]').forEach(el => { el.textContent = 'Today, ' + date; });
 
   history.addEventListener('toggle', showHistory);
   loadLatest();

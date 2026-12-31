@@ -52,6 +52,7 @@
   <link rel="stylesheet" href="assets/css/tokens.css"/>
   <link rel="stylesheet" href="assets/css/components.css"/>
   <link rel="stylesheet" href="assets/css/site.css"/>
+  <link rel="stylesheet" href="assets/css/unblock.css"/>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/x-addin.js" defer></script>
 </head>
@@ -152,10 +153,7 @@
           <div class="sb-page-header-aside site-wrap">
             <a class="sb-btn sb-btn--primary sb-btn--small sb-focus-ring" href="https://github.com/muhammadbayoumi/mbiX-hub/releases" data-version-url>
               <span class="sb-btn-icon" aria-hidden="true"><svg class="sb-icon"><use href="#i-download"/></svg></span>
-              <span class="sb-btn-label">View releases</span>
-            </a>
-            <a class="sb-btn sb-btn--default sb-btn--small sb-focus-ring" href="https://muhammadbayoumi.github.io/mbiXsite/help-center.html">
-              <span class="sb-btn-label">Get help</span>
+              <span class="sb-btn-label">Download</span>
             </a>
           </div>
         </div>
@@ -198,23 +196,69 @@
           </div>
         </div>
       </section>
+    </div>
 
-      <section class="sb-section sb-section--horizontal" id="unblock" aria-labelledby="s2-title">
-        <div class="sb-section-summary">
-          <p class="sb-card-title site-kv-label">Step 02</p>
-          <h2 id="s2-title">Unblock the ZIP file</h2>
-          <p class="sb-section-description">Check the file before extracting it. Only unblock a download you trust.</p>
-          <ol class="site-steps site-kv-value">
-            <li>Right-click the ZIP file and select <strong>Properties</strong>, or press <kbd>Alt</kbd> + <kbd>Enter</kbd>.</li>
-            <li>On the <strong>General</strong> tab, select <strong>Unblock</strong>. If that option is missing, skip to step 3.</li>
-            <li>Click <strong>Apply</strong>, then <strong>OK</strong>.</li>
+    <!-- [MBIX-UNBLOCK install.html:66-218] Full Windows example with four instructions.
+         The controls are part of the illustration and stay out of the tab order. -->
+    <section class="site-unblock" id="unblock" aria-labelledby="s2-title">
+      <div class="site-unblock-layout">
+        <div class="site-unblock-copy">
+          <p class="site-unblock-tag">Step 02</p>
+          <h2 id="s2-title">Unblock the File</h2>
+          <p>Windows may block files downloaded from the internet. Only unblock a ZIP file you trust.</p>
+          <ol>
+            <li>Right-click your ZIP file (shown as <code>mbiXaddin.zip</code>)</li>
+            <li>Select <strong>Properties</strong> or press <kbd>Alt</kbd>+<kbd>Enter</kbd></li>
+            <li>In the <strong>General</strong> tab, check <strong>Unblock</strong> if present</li>
+            <li>Click <strong>Apply</strong>, then <strong>OK</strong></li>
           </ol>
         </div>
-        <figure class="sb-card site-example">
-          <img src="assets/x-addin/unblock.png" alt="The Unblock checkbox is in the Security section of the General tab." width="454" height="240"/>
+        <figure class="zip-window" role="img" aria-label="Example of the complete Windows Properties dialog for mbiXaddin.zip. Unblock is checked in the Security section at the bottom of the General tab, above Apply and OK.">
+          <div class="zip-title"><span class="zip-folder"></span>mbiXaddin.zip Properties<span class="zip-close">×</span></div>
+          <div class="zip-tabs">
+            <span>General</span><span>Digital Signatures</span><span>Security</span><span>Details</span><span>Previous Versions</span>
+          </div>
+          <div class="zip-body">
+            <div class="zip-name"><span class="zip-folder"></span><span>mbiXaddin.zip</span></div>
+            <div class="zip-group">
+              <div class="zip-row"><span>Type of file:</span><span>Compressed (zipped) Folder (.zip)</span></div>
+              <div class="zip-row">
+                <span>Opens with:</span>
+                <span class="zip-explorer"><span class="zip-folder"></span>Windows Explorer</span>
+                <span class="zip-button">Change...</span>
+              </div>
+            </div>
+            <div class="zip-group">
+              <div class="zip-row"><span>Location:</span><span>C:\mbi\Xaddin</span></div>
+              <div class="zip-row"><span>Size:</span><span>7.30 MB</span></div>
+              <div class="zip-row"><span>Size on disk:</span><span>7.30 MB</span></div>
+            </div>
+            <div class="zip-group">
+              <div class="zip-row"><span>Created:</span><span data-zip-time>Thursday, December 31, 2026, 11:36:07 AM</span></div>
+              <div class="zip-row"><span>Modified:</span><span data-zip-time>Thursday, December 31, 2026, 11:36:07 AM</span></div>
+              <div class="zip-row"><span>Accessed:</span><span data-zip-date>Today, December 31, 2026</span></div>
+            </div>
+            <div class="zip-group">
+              <div class="zip-row">
+                <span>Attributes:</span>
+                <span class="zip-attributes"><span class="zip-check">Read-only</span><span class="zip-check">Hidden</span></span>
+                <span class="zip-button">Advanced...</span>
+              </div>
+              <div class="zip-row zip-security">
+                <span>Security:</span>
+                <span>This file came from another computer and might be blocked to help protect this computer.</span>
+                <span class="zip-check zip-checked">Unblock</span>
+              </div>
+            </div>
+          </div>
+          <div class="zip-actions">
+            <span class="zip-button">OK</span><span class="zip-button">Cancel</span><span class="zip-button">Apply</span>
+          </div>
         </figure>
-      </section>
+      </div>
+    </section>
 
+    <div class="sb-page">
       <section class="sb-section sb-section--horizontal" id="install" aria-labelledby="s3-title">
         <div class="sb-section-summary">
           <p class="sb-card-title site-kv-label">Step 03</p>
