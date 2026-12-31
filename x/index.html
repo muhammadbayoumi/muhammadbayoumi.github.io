@@ -81,7 +81,7 @@
             <p class="sb-page-header-description">Set up mbiX in Excel for Windows in four steps. No administrator access required.</p>
           </div>
           <div class="sb-page-header-aside site-wrap">
-            <a class="sb-btn sb-btn--primary sb-btn--small sb-focus-ring" href="https://github.com/muhammadbayoumi/mbiX-hub/releases" data-version-url>
+            <a class="sb-btn sb-btn--primary sb-btn--small sb-focus-ring" href="https://github.com/muhammadbayoumi/mbiX-hub/releases/download/v1.0.1.90/1.0.1.90.zip" data-version-url>
               <span class="sb-btn-icon" aria-hidden="true"><svg class="sb-icon"><use href="#i-download"/></svg></span>
               <span class="sb-btn-label">Download</span>
             </a>
@@ -115,35 +115,25 @@
           </ol>
         </div>
         <!-- [MBIX-INSTALL install.html:44-59] [SB-UI-CARD card.tsx:10-60]
-             The package link stays available while release details are closed [EXT-HTML-DETAILS]. -->
+             The package link stays available while notes are closed [EXT-HTML-DETAILS].
+             The version and direct ZIP links are fallbacks until the manifest loads. -->
         <details class="sb-card site-release-card">
           <summary class="sb-accordion-trigger site-release-header">
             <span class="site-release-package">
               <svg class="sb-icon" aria-hidden="true"><use href="#i-file-archive"/></svg>
               <span>
-                <span class="site-release-title" aria-live="polite">mbiXaddin <span data-version></span></span>
-                <span class="site-kv-note">Latest stable release<svg class="sb-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                <span class="sr-only">Release notes and history</span>
+                <span class="site-release-title" aria-live="polite">mbiXaddin <span data-version>1.0.1.90</span></span>
+                <span class="site-kv-note">Release notes<svg class="sb-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
               </span>
             </span>
-            <a class="sb-btn sb-btn--default sb-btn--small sb-focus-ring" href="https://github.com/muhammadbayoumi/mbiX-hub/releases" data-version-url="filename">
+            <a class="sb-btn sb-btn--default sb-btn--small sb-focus-ring" href="https://github.com/muhammadbayoumi/mbiX-hub/releases/download/v1.0.1.90/1.0.1.90.zip" data-version-url="filename">
               <span class="sb-btn-icon" aria-hidden="true"><svg class="sb-icon"><use href="#i-download"/></svg></span>
-              <span class="sb-btn-label">Find the ZIP on GitHub</span>
+              <span class="sb-btn-label">1.0.1.90.zip</span>
             </a>
           </summary>
-          <!-- Native disclosures [SB-UI-ACCORDION accordion.tsx:38-45,54-58] [EXT-HTML-DETAILS]. -->
-          <div class="sb-card-content site-releases">
-            <details class="sb-accordion-item" data-notes hidden>
-              <summary class="sb-accordion-trigger">Release notes<svg class="sb-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-              <ul class="site-changes site-kv-value" data-version-notes></ul>
-            </details>
-            <details data-releases>
-              <summary class="sb-accordion-trigger">Release history<svg class="sb-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-              <div class="site-kv-value site-stack" data-releases-list aria-live="polite">See all releases on GitHub below.</div>
-            </details>
-          </div>
-          <div class="sb-card-footer site-kv-value">
-            <a class="sb-text-link sb-focus-ring" href="https://github.com/muhammadbayoumi/mbiX-hub/releases">View all releases on GitHub</a>
+          <div class="sb-card-content site-kv-value" data-notes aria-live="polite">
+            <p class="site-kv-note">Release notes are unavailable.</p>
+            <ul class="site-changes" data-version-notes hidden></ul>
           </div>
         </details>
       </div>
@@ -259,10 +249,6 @@
             <li>Select <strong>mbiX</strong> on the ribbon.</li>
             <li>On first use, wait for <strong>Setup</strong> to finish downloading the add-in’s files.</li>
           </ol>
-          <details class="site-kv-actions site-kv-value">
-            <summary class="sb-text-link sb-focus-ring">Troubleshoot a missing tab</summary>
-            <p class="site-kv-actions">Save your work and close all Excel windows. Reopen Excel and look for <strong>mbiX</strong> next to Home.</p>
-          </details>
         </div>
         <figure class="install-window excel-window" role="img" aria-label="Excel workbook with the mbiX tab selected between Home and Insert on the ribbon.">
           <div class="excel-title"><span>X</span>Book1 - Excel<span>─　 □　 ×</span></div>

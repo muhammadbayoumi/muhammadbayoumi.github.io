@@ -13,7 +13,7 @@ index.html                 the home page
 x-addin.html               X-addin installation guide for Excel on Windows
 x/index.html               standalone copy of the guide for sharing
 assets/css/x-addin.css     installation steps and theme-aware Windows and Excel illustrations
-assets/js/x-addin.js       latest ZIP, release notes and release history from mbiX-hub
+assets/js/x-addin.js       latest ZIP and release notes from the mbiX-hub manifest
 cv.html                    the CV as a printable document (content from the LinkedIn profile)
 assets/vendor/supabase/    Supabase colour tokens, unmodified (Apache-2.0)
 assets/vendor/tailwind/    Tailwind preflight (MIT)
@@ -30,12 +30,15 @@ Tailwind CSS (MIT) in `assets/vendor/tailwind/LICENSE`, Lucide icons (ISC) inlin
 ## Sharing the installation guide
 
 Use [the short link](https://muhammadbayoumi.github.io/x/) to share the guide
-without the portfolio navigation or footer. Troubleshooting opens inline.
+without the portfolio navigation or footer. Both download links point directly to the ZIP.
 The full site remains publicly reachable at its own address.
 
 After changing `x-addin.html`, run `node scripts/share-x-addin.mjs` and commit
 the refreshed `x/index.html` alongside it. Run `node scripts/share-x-addin.mjs --check`
 to verify they match. Both pages use the same styles, scripts and release feed.
+The HTML includes a verified ZIP link for browsers without JavaScript or access to
+the manifest. When refreshing this fallback, update the version, filename and
+both ZIP links in `x-addin.html` before regenerating the shared page.
 
 ## Updating the CV
 
