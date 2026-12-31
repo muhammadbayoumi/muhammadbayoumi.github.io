@@ -182,6 +182,7 @@ Every place the site differs from its Supabase source, and why.
 | Where | Supabase does | This site does | Reason / ref |
 | --- | --- | --- | --- |
 | X-addin guide | PageSection summary on the left, card on the right | Each step pairs numbered instructions with a release card or window illustration. Steps 2 and 4 reverse the columns on wide screens. Each window is a single accessible image with no interactive controls. | Owner's reference, MBIX-INSTALL. The page and illustrations use SB-TOK in both themes. Highlight animations respect EXT-MDN-REDUCED-MOTION. |
+| Shared X-addin guide | Site navigation and footer surround the content | The standalone guide at `/x/` omits both. The theme switcher sits beside Download and a disclosure opens the troubleshooting advice inline. | Owner's request to share only the guide. SB-DS-THEMESWITCHER, SB-UIP-PAGEHEADER, EXT-HTML-DETAILS and MBIX-INSTALL. |
 | NavMenu | `<ul role="menu">`, `aria-selected` on `<li>` | Plain list of links in a labelled `<nav>`; active link has `aria-current="true"` | A `menu` role is for application menus and needs `menuitem` children; `aria-selected` is not allowed on a list item. EXT-APG-LANDMARK, EXT-MDN-ARIA-CURRENT |
 | NavMenu | `focus-ring` on the `<li>` | `focus-ring` on the `<a>` | The link is what takes focus. SB-DOC-A11Y ("When the focused element is not the thing that should show the ring…") |
 | NavMenu | Row does not scroll | Row scrolls sideways on narrow screens, scrollbar hidden with Supabase's `no-scrollbar` | Eight tabs do not fit 375px. EXT-MDN-OVERFLOW |

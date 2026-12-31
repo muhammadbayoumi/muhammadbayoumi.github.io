@@ -141,9 +141,9 @@ window.addEventListener('afterprint', () => {
 // `scroll-mt-(--header-height)` needs the real header height [SB-DOC-SKIP skip-to-content.mdx "Usage"].
 const header = document.getElementById('site-header');
 const setHeaderHeight = () =>
-  document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+  document.documentElement.style.setProperty('--header-height', (header?.offsetHeight ?? 0) + 'px');
 setHeaderHeight();
-new ResizeObserver(setHeaderHeight).observe(header);
+if (header) new ResizeObserver(setHeaderHeight).observe(header);
 
 // ── Section tabs ──
 // NavMenuItem shows data-state="active" [SB-UI-NAVMENU NavMenu/index.tsx:33-34]; the link
