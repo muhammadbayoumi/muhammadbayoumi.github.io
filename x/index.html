@@ -5,7 +5,7 @@
   Every block names its source as [ID path:line]; the IDs are defined in
   DESIGN.md → "Source registry". Supabase paths are at commit e3febf3.
 -->
-<html lang="en" data-theme="dark" style="color-scheme: dark">
+<html lang="en" data-theme="light" style="color-scheme: light">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -24,19 +24,15 @@
   <meta name="theme-color" content="#1E1E1E"/>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"/>
 
-  <!-- Theme before first paint, as next-themes does [EXT-NEXT-THEMES], configured like
-       Supabase: themes dark/light, default "system", attribute data-theme, storage key "theme"
-       [SB-COMMON-PROVIDERS packages/common/Providers.tsx:22-26] -->
+  <!-- Restore the saved theme before first paint [EXT-NEXT-THEMES].
+       Light is the default when there is no explicit choice. -->
   <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('theme') || 'system';
-        var r = t === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
-        if (r !== 'dark' && r !== 'light') r = 'dark';
-        document.documentElement.setAttribute('data-theme', r);
-        document.documentElement.style.colorScheme = r;
-      } catch (e) {}
-    })();
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.documentElement.style.colorScheme = 'dark';
+      }
+    } catch {}
   </script>
 
   <!-- Fonts of the design-system site [SB-DS-FONTS apps/design-system/lib/fonts.ts] -->
@@ -63,7 +59,6 @@
   <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
     <!-- Lucide icons v0.436.0 (ISC) via lucide-static — https://cdn.jsdelivr.net/npm/lucide-static@0.436.0/icons/ -->
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
-    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></symbol>
     <symbol id="i-file-archive" viewBox="0 0 24 24"><path d="M10 12v-1"/><path d="M10 18v-2"/><path d="M10 7V6"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v16a2 2 0 0 0 .274 1.01"/><circle cx="10" cy="20" r="2"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
@@ -90,35 +85,16 @@
               <span class="sb-btn-icon" aria-hidden="true"><svg class="sb-icon"><use href="#i-download"/></svg></span>
               <span class="sb-btn-label">Download</span>
             </a>
-            <!-- ThemeSwitcherDropdown [SB-DS-THEMESWITCHER apps/design-system/components/theme-switcher-dropdown.tsx:39-68];
-                 sr-only name from ThemeToggle [SB-UIP-THEMETOGGLE packages/ui-patterns/src/ThemeToggle.tsx:56];
-                 keyboard behaviour: menu button pattern [EXT-APG-MENU-BUTTON] as Radix implements it [EXT-RADIX-DROPDOWN] -->
-            <div class="site-menu">
-              <button class="sb-btn sb-btn--text sb-btn--tiny sb-btn--icon sb-focus-ring" type="button" id="theme-trigger"
-                      aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" data-state="closed">
-                <span class="sb-btn-icon" aria-hidden="true">
-                  <svg class="sb-icon" data-theme-icon="dark"><use href="#i-moon"/></svg>
-                  <svg class="sb-icon" data-theme-icon="light" hidden><use href="#i-sun"/></svg>
-                </span>
-                <span class="sr-only">Toggle theme</span>
-              </button>
-              <div class="sb-dropdown site-menu-content" id="theme-menu" role="menu" aria-labelledby="theme-trigger" hidden>
-                <div class="sb-dropdown-label">Theme</div>
-                <div class="sb-dropdown-separator" role="separator"></div>
-                <!-- options and their order: singleThemes [SB-UI-THEMES packages/ui/src/components/ThemeProvider/singleThemes.ts:6-10] -->
-                <div role="group">
-                  <button class="sb-dropdown-radio" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-value="system">
-                    <span class="sb-dropdown-indicator" aria-hidden="true"><svg class="sb-icon"><use href="#i-circle"/></svg></span>System
-                  </button>
-                  <button class="sb-dropdown-radio" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-value="dark">
-                    <span class="sb-dropdown-indicator" aria-hidden="true"><svg class="sb-icon"><use href="#i-circle"/></svg></span>Dark
-                  </button>
-                  <button class="sb-dropdown-radio" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-value="light">
-                    <span class="sb-dropdown-indicator" aria-hidden="true"><svg class="sb-icon"><use href="#i-circle"/></svg></span>Light
-                  </button>
-                </div>
-              </div>
-            </div>
+            <!-- Icon button [SB-DS-THEMESWITCHER theme-switcher-dropdown.tsx:44-51].
+                 Stable accessible name [SB-UIP-THEMETOGGLE ThemeToggle.tsx:56] [EXT-APG-BUTTON]. -->
+            <button class="sb-btn sb-btn--text sb-btn--tiny sb-btn--icon sb-focus-ring" type="button"
+                    id="theme-trigger" aria-pressed="false">
+              <span class="sb-btn-icon" aria-hidden="true">
+                <svg class="sb-icon" data-theme-icon="dark"><use href="#i-moon"/></svg>
+                <svg class="sb-icon" data-theme-icon="light"><use href="#i-sun"/></svg>
+              </span>
+              <span class="sr-only">Dark mode</span>
+            </button>
           </div>
         </div>
       </div>

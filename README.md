@@ -20,7 +20,7 @@ assets/vendor/tailwind/    Tailwind preflight (MIT)
 assets/css/tokens.css      fonts, type scale, radius, base layer
 assets/css/components.css  Supabase components (sb-*)
 assets/css/site.css        page composition (site-*)
-assets/js/main.js          theme menu, section tabs, on-this-page list, printing
+assets/js/main.js          theme toggle, section tabs, on-this-page list, printing
 ```
 
 Third-party licences: Supabase (Apache-2.0) in `assets/vendor/supabase/LICENSE`,

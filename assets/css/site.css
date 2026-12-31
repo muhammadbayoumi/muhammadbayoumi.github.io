@@ -30,19 +30,6 @@
   gap: calc(var(--spacing) * 2);
 }
 
-/* Theme menu placement: DropdownMenuContent align="end" className="w-56"
-   [SB-DS-THEMESWITCHER theme-switcher-dropdown.tsx:54], side bottom with
-   sideOffset = 4 [SB-UI-DROPDOWN dropdown-menu.tsx:81]. Radix positions it with
-   Floating UI; a fixed below-right placement stands in for that — see Deviations. */
-.site-menu {
-  position: relative;
-}
-.site-menu-content {
-  top: calc(100% + 4px);
-  right: 0;
-  width: calc(var(--spacing) * 56);
-}
-
 /* Offset in-page jumps below the sticky header: `scroll-mt-(--header-height)`
    [SB-DOC-SKIP fragments/skip-to-content.mdx "Usage"]. */
 :root {

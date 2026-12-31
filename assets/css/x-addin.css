@@ -2,7 +2,7 @@
    [MBIX-INSTALL install.html:33-408] use the portfolio's active theme [SB-TOK
    semantic.css:145-229,261,301-320] and type scale [SB-DS-GLOBALS:22-33]. */
 #top.sb-page-header { padding-bottom: calc(var(--spacing) * 12); }
-/* /x/ keeps Download and the theme menu at opposite ends of the mobile row.
+/* /x/ keeps Download and the theme button at opposite ends of the mobile row.
    [SB-UIP-PAGEHEADER PageHeader/index.tsx:198-201,228 "justify-between"] */
 #top .sb-page-header-aside { justify-content: space-between; }
 /* Inline help on /x/ [SB-UI-ACCORDION accordion.tsx:38-45 "cursor-pointer"]. */
